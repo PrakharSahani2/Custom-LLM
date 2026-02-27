@@ -1,0 +1,71 @@
+                    ┌──────────────────────┐
+Input Text Tokens → │   Token Embedding    │
+                    └─────────┬────────────┘
+                              ↓
+                    ┌──────────────────────┐
+                    │ Positional Encoding  │
+                    └─────────┬────────────┘
+                              ↓
+        ┌─────────────────────────────────────────┐
+        │        TRANSFORMER ENCODER (N layers)   │
+        │   Self Attention + Feed Forward         │
+        └─────────┬───────────────────────────────┘
+                  ↓
+        ┌─────────────────────────────────────────┐
+        │        TRANSFORMER DECODER (N layers)   │
+        │ Masked Attention + Cross Attention      │
+        └─────────┬───────────────────────────────┘
+                  ↓
+              Linear Layer
+                  ↓
+               Softmax
+                  ↓
+          Output Token Sequence
+
+
+
+custom_llm/
+│
+├── data/
+│   ├── train.txt
+│   ├── val.txt
+│   └── tokenizer.model
+│
+├── model/
+│   ├── encoder.py
+│   ├── decoder.py
+│   ├── transformer.py
+│   └── config.py
+│
+├── training/
+│   ├── train.py
+│   ├── dataset.py
+│   └── trainer.py
+│
+├── inference/
+│   ├── generate.py
+│   ├── postprocess.py
+│   └── xml_builder.py
+│
+├── utils/
+│   ├── tokenizer.py
+│   └── masks.py
+│
+└── requirements.txt
+
+
+
+INFERENCE FLOW (YOUR MODEL)
+Scenario text
+    ↓
+Tokenize
+    ↓
+Encoder forward pass
+    ↓
+Decoder generates tokens step-by-step (greedy)
+    ↓
+Structured tokens
+    ↓
+XML builder
+    ↓
+Final XML
